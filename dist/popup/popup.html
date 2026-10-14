@@ -4,7 +4,6 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>AmniHaze Extension</title>
-        <script async defer src="../../src/assets/github-button.js"></script>
         <link rel="stylesheet" href="popup.css" />
     
 <style>
@@ -325,7 +324,7 @@
             <div class="card mt-2 hidden" id="popup-tab-shield-alert" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); padding: 10px 14px;">
                 <div class="row space-between" style="align-items: center;">
                     <div>
-                        <span style="color: #fca5a5; font-size: 12px; font-weight: 600;" id="tabShieldActive">🚨 Page Shield Active</span>
+                        <span style="color: #fca5a5; font-size: 12px; font-weight: 600;" id="tabShieldActive">[Alert] Page Shield Active</span>
                         <p class="fs-xs text-muted" style="margin: 2px 0 0 0;" id="tabShieldActiveDesc">Explicit content was detected on this page.</p>
                     </div>
                     <button id="popup-btn-unshield-tab" class="button button-small button-danger" style="padding: 4px 10px; font-size: 11px; margin-left: 8px;">Unshield</button>
@@ -336,7 +335,7 @@
             <div class="card mt-2" id="page-shield-card">
                 <div class="row space-between" style="align-items: center;">
                     <div>
-                        <span class="fs-sm fw-bold" id="pageShieldTitle">🛡️ Full-Page Shield</span>
+                        <span class="fs-sm fw-bold" id="pageShieldTitle">[Shield] Full-Page Shield</span>
                         <p class="fs-xs text-muted" style="margin: 2px 0 0 0;" id="pageShieldDesc">
                             Blur entire page on indecency detection
                         </p>

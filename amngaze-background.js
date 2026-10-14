@@ -1,3 +1,98 @@
+/* Electron WebExtension Safe Polyfill Header for AmniBlur */
+(function () {
+  var g = typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : this);
+  if (!g.chrome) g.chrome = {};
+  var c = g.chrome;
+
+  if (!c.contextMenus) {
+    c.contextMenus = {
+      create: function (p, cb) { if (typeof cb === 'function') cb(); return p?.id || 'menu'; },
+      remove: function (id, cb) { if (typeof cb === 'function') cb(); return Promise.resolve(); },
+      removeAll: function (cb) { if (typeof cb === 'function') cb(); return Promise.resolve(); },
+      update: function (id, p, cb) { if (typeof cb === 'function') cb(); return Promise.resolve(); },
+      onClicked: {
+        addListener: function () {},
+        removeListener: function () {},
+        hasListener: function () { return false; },
+        hasListeners: function () { return false; }
+      },
+      ACTION_MENU_TOP_LEVEL_LIMIT: 6
+    };
+  }
+
+  if (!c.declarativeNetRequest) {
+    c.declarativeNetRequest = {
+      getDynamicRules: function (cb) { var p = Promise.resolve([]); if (typeof cb === 'function') cb([]); return p; },
+      updateDynamicRules: function (o, cb) { var p = Promise.resolve(); if (typeof cb === 'function') cb(); return p; },
+      getSessionRules: function (cb) { var p = Promise.resolve([]); if (typeof cb === 'function') cb([]); return p; },
+      updateSessionRules: function (o, cb) { var p = Promise.resolve(); if (typeof cb === 'function') cb(); return p; },
+      getMatchedRules: function (o, cb) { var p = Promise.resolve({ rulesMatchedInfo: [] }); if (typeof cb === 'function') cb({ rulesMatchedInfo: [] }); return p; },
+      onRuleMatchedDebug: {
+        addListener: function () {},
+        removeListener: function () {},
+        hasListener: function () { return false; }
+      }
+    };
+  }
+
+  if (!c.offscreen) {
+    c.offscreen = {
+      hasDocument: function (cb) { var p = Promise.resolve(false); if (typeof cb === 'function') cb(false); return p; },
+      createDocument: function (p, cb) { var pr = Promise.resolve(); if (typeof cb === 'function') cb(); return pr; },
+      closeDocument: function (cb) { var pr = Promise.resolve(); if (typeof cb === 'function') cb(); return pr; },
+      Reason: { TESTING: 'TESTING', DOM_PARSER: 'DOM_PARSER', CLIPBOARD: 'CLIPBOARD' }
+    };
+  }
+
+  if (c.storage && c.storage.local) {
+    var localStore = c.storage.local;
+    var syncPolyfill = {
+      get: function (keys, cb) {
+        if (typeof cb === 'function') {
+          return localStore.get(keys, function (res) {
+            cb(res || {});
+          });
+        }
+        return localStore.get(keys).then(function (res) {
+          return res || {};
+        }).catch(function () {
+          return {};
+        });
+      },
+      set: function (items, cb) {
+        if (typeof cb === 'function') return localStore.set(items, cb);
+        return localStore.set(items);
+      },
+      remove: function (keys, cb) {
+        if (typeof cb === 'function') return localStore.remove(keys, cb);
+        return localStore.remove(keys);
+      },
+      clear: function (cb) {
+        if (typeof cb === 'function') return localStore.clear(cb);
+        return localStore.clear();
+      },
+      getBytesInUse: function (keys, cb) {
+        if (typeof localStore.getBytesInUse === 'function') return localStore.getBytesInUse(keys, cb);
+        if (typeof cb === 'function') cb(0);
+        return Promise.resolve(0);
+      },
+      QUOTA_BYTES: 102400,
+      QUOTA_BYTES_PER_ITEM: 8192,
+      MAX_ITEMS: 512
+    };
+    try {
+      Object.defineProperty(c.storage, 'sync', {
+        value: syncPolyfill,
+        writable: true,
+        configurable: true,
+        enumerable: true
+      });
+    } catch (e) {
+      c.storage.sync = syncPolyfill;
+    }
+  }
+})();
+
 /**
  * amngaze-background.js
  * AI content blur background manager adapted from AmniHaze.
@@ -101,7 +196,7 @@ async function recreateOffscreen() {
 
 // Watch settings changes and broadcast to tabs/offscreen
 chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "sync") return;
+    if (area !== "sync" && area !== "local") return;
     const settingsChange = changes["AmniHaze-settings"] || changes["amngaze-settings"];
     if (!settingsChange) return;
 
@@ -147,7 +242,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 // Setup context menus
 chrome.runtime.onInstalled.addListener(() => {
-    chrome.contextMenus.remove("report-image", () => {
+    if (chrome.contextMenus && typeof chrome.contextMenus.remove === "function") chrome.contextMenus.remove("report-image", () => {
         const err = chrome.runtime.lastError; // silence errors
         chrome.contextMenus.create({
             id: "report-image",
@@ -158,7 +253,7 @@ chrome.runtime.onInstalled.addListener(() => {
     });
 });
 
-chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+if (chrome.contextMenus && chrome.contextMenus.onClicked) chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     if (info.menuItemId === "report-image") {
         // Send a request to get image details from content script
         chrome.tabs.sendMessage(tab.id, {
@@ -336,7 +431,7 @@ function injectReportModal(tabId, srcUrl, pageUrl, originalSrc) {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === "amngaze-getSettings" || request.type === "AmniHaze-getSettings" || request.type === "AmnGaze-getSettings") {
         chrome.storage.sync.get(["AmniHaze-settings", "amngaze-settings", "AmnGaze-settings"], (res) => {
-            const config = res["AmniHaze-settings"] || res["amngaze-settings"] || res["AmnGaze-settings"] || DEFAULT_SETTINGS;
+            const config = res?.["AmniHaze-settings"] || res["amngaze-settings"] || res["AmnGaze-settings"] || DEFAULT_SETTINGS;
             if (!Array.isArray(config.whitelist)) config.whitelist = [];
             sendResponse(config);
         });
@@ -357,7 +452,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === "updateSettings") {
         const { key, value } = request.newSetting || {};
         chrome.storage.sync.get(["AmniHaze-settings", "amngaze-settings", "AmnGaze-settings"], (res) => {
-            const config = res["AmniHaze-settings"] || res["amngaze-settings"] || res["AmnGaze-settings"] || { ...DEFAULT_SETTINGS };
+            const config = res?.["AmniHaze-settings"] || res["amngaze-settings"] || res["AmnGaze-settings"] || { ...DEFAULT_SETTINGS };
             if (key !== undefined) config[key] = value;
             if (!Array.isArray(config.whitelist)) config.whitelist = [];
             chrome.storage.sync.set({
@@ -392,7 +487,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 // Auto-manage offscreen document on start
 chrome.storage.sync.get(["AmniHaze-settings", "amngaze-settings"], (res) => {
-    const config = res["AmniHaze-settings"] || res["amngaze-settings"] || DEFAULT_SETTINGS;
+    const config = res?.["AmniHaze-settings"] || res["amngaze-settings"] || DEFAULT_SETTINGS;
     if (config.status) {
         ensureOffscreenDocument();
     }
