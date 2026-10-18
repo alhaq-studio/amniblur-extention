@@ -8,7 +8,7 @@ Original request file: d:/PROJECTS/AmniHaze/AmniHaze-Extention/.agents/ORIGINAL_
 Task:
 Read `d:/PROJECTS/AmniHaze/AmniHaze-Extention/.agents/ORIGINAL_REQUEST.md` carefully.
 Investigate the existing codebase structure at `d:/PROJECTS/AmniHaze/AmniHaze-Extention`.
-Map out all root files, loose JS/HTML files (`amngaze-background.js`, `amngaze-content.js`, `block.html`, `constants.js`, `guide.html`, `help.html`, `privacy.html`, `settings.html`, `welcome.html`, etc.), scratch directories (`scratch/`, `extracted_zip/`, obsolete root duplicates), asset directories, and existing source modules.
+Map out all root files, loose JS/HTML files (`amnigaze-background.js`, `amnigaze-content.js`, `block.html`, `constants.js`, `guide.html`, `help.html`, `privacy.html`, `settings.html`, `welcome.html`, etc.), scratch directories (`scratch/`, `extracted_zip/`, obsolete root duplicates), asset directories, and existing source modules.
 Formulate a proposed clean directory structure under `src/` (`src/background`, `src/content`, `src/pages`, `src/services`, `src/shared`).
 
 Write your detailed findings and proposed structure to `d:/PROJECTS/AmniHaze/AmniHaze-Extention/.agents/teamwork_preview_explorer_survey_1/handoff.md`.

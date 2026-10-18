@@ -16,7 +16,7 @@ Integrity mode: development
 - Package dependencies cleanly via NPM rather than unchecked static files where appropriate.
 
 ### R2. Codebase Organization & Root Decluttering
-- Restructure project directory by moving loose root JS/HTML files (`amngaze-background.js`, `amngaze-content.js`, `block.html`, `constants.js`, `guide.html`, `help.html`, `privacy.html`, `settings.html`, `welcome.html`, etc.) into structured directories (`src/background`, `src/content`, `src/pages`, `src/services`, `src/shared`).
+- Restructure project directory by moving loose root JS/HTML files (`amnigaze-background.js`, `amnigaze-content.js`, `block.html`, `constants.js`, `guide.html`, `help.html`, `privacy.html`, `settings.html`, `welcome.html`, etc.) into structured directories (`src/background`, `src/content`, `src/pages`, `src/services`, `src/shared`).
 - Remove redundant, leftover, or scratch files (`scratch/`, `extracted_zip/`, obsolete root duplicates).
 
 ### R3. Manifest V3 & Multi-Browser Hardening

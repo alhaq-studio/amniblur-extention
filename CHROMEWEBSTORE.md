@@ -1,8 +1,8 @@
 # Chrome Web Store Listing & Publication Metadata
 
-> **Extension Name:** AmniHaze (Amni Blur / Mask) — AI Visual Content Moderation  
-> **Version:** 0.2.0  
-> **Category:** Productivity / Privacy & Security / Accessibility  
+> **Extension Name:** AmniHaze (Amni Blur / Mask) — AI Visual Content Moderation
+> **Version:** 0.2.0
+> **Category:** Productivity / Privacy & Security / Accessibility
 > **Single Purpose:** On-device AI visual content moderation, real-time smart blurring, and screen masking to protect users from explicit imagery, pornography, and visual distractions across the web.
 
 ---
@@ -16,27 +16,27 @@ On-device AI visual content moderation, smart real-time image & video blurring, 
 
 ### Detailed Description (Markdown formatted for CWS)
 ```markdown
-🛡️ **AmniHaze — Smart, Privacy-First AI Visual Content Moderation**
+ **AmniHaze — Smart, Privacy-First AI Visual Content Moderation**
 
-AmniHaze (formerly AmnGaze) is an open-source, on-device AI content shield designed to protect your eyes, uphold digital modesty, and maintain focus. It automatically detects and blurs explicit imagery, full nudity, pornography, and distracting visual content across any webpage in real-time — running 100% locally in your browser.
-
----
-
-### ✨ Key Features
-
-* 👁️ **On-Device AI Moderation:** Powered by lightweight, optimized TensorFlow.js computer vision models. Model inference runs entirely on your local GPU/CPU (WebGL/WASM) with **zero latency** and **zero data transmission**.
-* 🛡️ **Full-Frame Pornography & Nudity Protection:** Automatically enforces 100% full-frame blurring on detected explicit content, pornography, and nudity.
-* 🚨 **Full-Page Indecency Shield:** Instantly shields all media across a page if explicit content is detected, preventing accidental exposure. Easily customize with **Strict**, **Balanced**, and **Low** sensitivity presets.
-* 💬 **Non-Intrusive Safety Toast:** Displays a sleek glassmorphic status pill with one-click **Unshield Page** override if you wish to unblur innocent content on that tab.
-* 🎥 **Real-Time Video Blurring:** High-performance video frame inspection for streaming video players across YouTube, social feeds, and web media.
-* 🌐 **Adult Network & Domain Blocking:** Bundled offline adult domain blocklist and dynamic network redirect rules to Halal block pages.
-* 🔒 **Zero-Knowledge Privacy:** No images, video frames, URLs, browsing history, or personal data ever leave your machine. Completely offline-capable.
-* ⚡ **Custom Visual Masks:** Choose between smooth Gaussian blur, grayscale, or solid color privacy covers with adjustable intensity.
-* 🎯 **Smart Whitelisting:** Easily toggle protection on or off for trusted educational, news, or work websites.
+AmniHaze (formerly AmniGaze) is an open-source, on-device AI content shield designed to protect your eyes, uphold digital modesty, and maintain focus. It automatically detects and blurs explicit imagery, full nudity, pornography, and distracting visual content across any webpage in real-time — running 100% locally in your browser.
 
 ---
 
-### 🔒 Privacy & Zero-Knowledge Architecture
+### Key Features
+
+* **On-Device AI Moderation:** Powered by lightweight, optimized TensorFlow.js computer vision models. Model inference runs entirely on your local GPU/CPU (WebGL/WASM) with **zero latency** and **zero data transmission**.
+* **Full-Frame Pornography & Nudity Protection:** Automatically enforces 100% full-frame blurring on detected explicit content, pornography, and nudity.
+* **Full-Page Indecency Shield:** Instantly shields all media across a page if explicit content is detected, preventing accidental exposure. Easily customize with **Strict**, **Balanced**, and **Low** sensitivity presets.
+* **Non-Intrusive Safety Toast:** Displays a sleek glassmorphic status pill with one-click **Unshield Page** override if you wish to unblur innocent content on that tab.
+* **Real-Time Video Blurring:** High-performance video frame inspection for streaming video players across YouTube, social feeds, and web media.
+* **Adult Network & Domain Blocking:** Bundled offline adult domain blocklist and dynamic network redirect rules to Halal block pages.
+* **Zero-Knowledge Privacy:** No images, video frames, URLs, browsing history, or personal data ever leave your machine. Completely offline-capable.
+* **Custom Visual Masks:** Choose between smooth Gaussian blur, grayscale, or solid color privacy covers with adjustable intensity.
+* **Smart Whitelisting:** Easily toggle protection on or off for trusted educational, news, or work websites.
+
+---
+
+### Privacy & Zero-Knowledge Architecture
 
 Your privacy is sacred. Unlike traditional cloud-based content filters:
 1. **100% On-Device Processing:** Media is analyzed strictly inside your browser's sandboxed offscreen environment.
@@ -45,7 +45,7 @@ Your privacy is sacred. Unlike traditional cloud-based content filters:
 
 ---
 
-### ⌨️ Shortcuts & Fast Controls
+### ⌨ Shortcuts & Fast Controls
 * **Alt + L:** Toggle content blur on the current tab.
 * **Alt + K:** Temporarily inspect/unblur a specific hovered element.
 ```
