@@ -5,6 +5,7 @@
   "main": "background.js",
   "scripts": {
     "build": "node scripts/build-all.js",
+    "build:amni": "node scripts/build-amni.js",
     "test": "node tests/run-all-tests.js",
     "dist": "node scripts/create-distribution.js"
   },

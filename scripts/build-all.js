@@ -20,5 +20,6 @@ function run(scriptName) {
 run("sanitize-innerhtml.js");
 run("build-chrome.js");
 run("build-firefox.js");
+run("build-amni.js");
 
 console.log("All browser builds completed.");
