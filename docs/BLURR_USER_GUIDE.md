@@ -234,7 +234,7 @@ A: Yes, if you're signed into your browser account.
 
 - **Settings Page**: Detailed controls and options
 - **Help Page**: Click ❓ Help in popup for full guide
-- **Support**: Visit alhaq-initiative.org for contact info
+- **Support**: Visit https://alhaq.uk for contact info
 
 ---
 
