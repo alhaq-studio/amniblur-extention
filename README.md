@@ -44,12 +44,12 @@ npm run build
 ### 2. Load in Chromium (Google Chrome, Microsoft Edge, Brave)
 1. Open `chrome://extensions` or `edge://extensions`.
 2. Enable **Developer mode** (toggle in the top-right corner).
-3. Click **Load unpacked** and select the [`build/chrome/`](file:///media/habib/Dev/PROJECTS/AmniGaze/AmniHaze-Beta/build/chrome) directory.
+3. Click **Load unpacked** and select the [`build/chrome/`](build/chrome/) directory.
 
 ### 3. Load in Mozilla Firefox
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on...**.
-3. Select [`build/firefox/manifest.json`](file:///media/habib/Dev/PROJECTS/AmniGaze/AmniHaze-Beta/build/firefox/manifest.json).
+3. Select [`build/firefox/manifest.json`](build/firefox/manifest.json).
 
 ---
 
