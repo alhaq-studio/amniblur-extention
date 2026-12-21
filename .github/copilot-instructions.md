@@ -9,7 +9,7 @@ You are an expert Web Extensions developer working on **AmniHaze Extension** - a
 * **Specification**: Chrome Extension Manifest V3
 * **Tech Stack**: Javascript (ES6), HTML5, CSS3, TensorFlow.js (TFJS)
 * **Target Platforms**: Chrome, Edge, Brave, Opera
-* **Repository**: [https://github.com/alhaq-initiative/amnigaze-Extension](https://github.com/alhaq-initiative/amnigaze-Extension)
+* **Repository**: [https://github.com/alhaq-studio/amniblur-extention](https://github.com/alhaq-studio/amniblur-extention)
 
 ---
 
