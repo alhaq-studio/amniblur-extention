@@ -81,4 +81,4 @@ Distribution packages are generated in `dist/`:
 ## License & Attribution
 
 © 2026 Al-Haq Studio & Habib Mukhlis. Released under the MIT License.
-Part of the **Amni Ecosystem** (`AmniShield` & `AmniGaze`).
+Part of the Amni family, built by Al-Haq Studio.
